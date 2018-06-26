@@ -4,13 +4,13 @@
   - [Api 列表](#api列表)
 
 #### 授权
-  - 1、创建一个ApiApplication，获得appid和appsecret
-  - 2、获得Namespace的id
-  - 3、构建Authorization header
+  - 1、创建一个ApiApplication，获得`appid`和`appsecret`
+  - 2、获得Namespace的`id`
+  - 3、构建`Authorization` header
 
-    形式：#{appid}:#{encoded_data}
+    形式：`appid`:`encoded_data`
 
-    encoded_data：以appsecret为key，用JWT的HS256进行加密，加密payload为`{"namespace_id":id}`
+    `encoded_data`：以`appsecret`为key，用JWT的`HS256`进行加密，加密payload为`{"namespace_id":id}`
 
 #### 分页
   - 参数
