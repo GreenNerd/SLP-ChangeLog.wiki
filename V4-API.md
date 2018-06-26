@@ -9,6 +9,7 @@
   - 3、构建Authorization header
 
     形式：#{appid}:#{encoded_data}
+
     encoded_data：以appsecret为key，用JWT的HS256进行加密，加密payload为`{"namespace_id":id}`
 
 #### 分页
