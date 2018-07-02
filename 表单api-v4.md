@@ -107,6 +107,9 @@ Status: 200 OK
 **Response**
 ```
 Status: 200 OK
+X-SLP-Current-Page: 1
+X-SLP-Total-Pages: 3
+X-SLP-Total-Count: 100
 ```
 
 ```json
