@@ -1,3 +1,12 @@
+- Flow: 管理员创建的流程
+  - Field: 发起人所需要填写的字段
+  - Vertex & Edge: 节点和边，可以构建出流程的策略图
+
+- Journey: 用户发起的流程
+  - Assignment: 处理者收到的任务
+    - Response: 处理者填写的数据
+  - Moment: 一条流程所有的事件，发起、通过、拒绝、转交...
+
 | Flow Column | Meaning |
 | :-------- | :--------|
 | title | 流程名称 |
@@ -24,18 +33,23 @@
 | current_vertex_id | 当前节点id |
 | reviewer_vertex_ids | 已完成的节点ids |
 
+| Assignment Column | Meaning |
+| :-------- | :--------|
+| vertex_id | 节点id |
+| status | 状态 |
+
+| Moment Column | Meaning |
+| :-------- | :--------|
+| status |  |
+| comment | 处理意见 |
+| vertex_id | 处理节点id |
+
 
 | User Column | Meaning |
 | :-------- | :--------|
 | name | 姓名 |
 | identifier | 识别码 |
 | headimgurl | 头像 |
-
-
-| Assignment Column | Meaning |
-| :-------- | :--------|
-| vertex_id | 节点id |
-| status | 状态 |
 
 | Response Column | Meaning |
 | :-------- | :--------|
