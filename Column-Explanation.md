@@ -33,6 +33,15 @@
 | current_vertex_id | 当前节点id |
 | reviewer_vertex_ids | 已完成的节点ids |
 
+| Journey Status | Meaning |
+| :-------- | :--------|
+| processing | 处理中 |
+| finished | 已完成 |
+| suspended | 异常 |
+| cancelled | 用户撤销 |
+| receding | 回退 |
+| aborted | 管理员终止 |
+
 | Assignment Column | Meaning |
 | :-------- | :--------|
 | vertex_id | 节点id |
@@ -54,12 +63,3 @@
 | Response Column | Meaning |
 | :-------- | :--------|
 | cached_values | `json` 数据 |
-
-| Journey Status | Meaning |
-| :-------- | :--------|
-| processing | 处理中 |
-| finished | 已完成 |
-| suspended | 异常 |
-| cancelled | 用户撤销 |
-| receding | 回退 |
-| aborted | 管理员终止 |
