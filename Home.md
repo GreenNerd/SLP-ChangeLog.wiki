@@ -1,1 +1,3 @@
-Welcome to the SLP-ChangeLog wiki!
+- [V4 API](https://github.com/GreenNerd/SLP-ChangeLog/wiki/V4-API)
+- [Webhook](https://github.com/GreenNerd/SLP-ChangeLog/wiki/Webhook)
+- [Column Explanation](https://github.com/GreenNerd/SLP-ChangeLog/wiki/Column-Explanation)
