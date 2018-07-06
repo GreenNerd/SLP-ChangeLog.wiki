@@ -63,3 +63,50 @@
 | Response Column | Meaning |
 | :-------- | :--------|
 | cached_values | `json` 数据 |
+
+**Response cached_values 说明**
+> 展示建议使用`text_value`
+
+一般字段
+```
+  {
+    `field_id`: {
+      {
+        value: [...],
+        text_value: [...],
+        exported_value: [...]
+      }
+    }
+  }
+```
+
+明细(`Field::Detail`)字段
+
+```
+  {
+    `detail_id`: {
+      group_ids: [...],
+      child_ids: [...]
+    }
+  }
+
+```
+
+明细内的字段
+
+```
+{
+  `child_id`: {
+    grouped_ids: [...],
+    grouped_values: [
+      `group_id`: {
+        group_id: `group_id`,
+        value: [...],
+        text_value: [...],
+        exported_value: [...]
+      }
+    ]
+  }
+}
+
+```
