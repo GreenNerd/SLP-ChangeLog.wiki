@@ -2,6 +2,7 @@
 在`post` payload_url时，会带上相关Http Header
 
 - `X-Slp-Event` 事件名称
+- `Content-Type` `application/json`
 
 #### All Events
   - [AssignmentEvent](#assignmentevent)
