@@ -165,17 +165,31 @@ Status: 200 OK
       "id": 392,
       "status": "proposed",
       "comment": null,
+      "esignature": "data:image/png;base64,something",
       "created_at": "2018-06-29T15:09:31.835+08:00",
       "updated_at": "2018-06-29T15:09:31.835+08:00",
-      "vertex_id": 168
+      "vertex_id": 168,
+      "user": {
+        "id": 127057,
+        "name": "cacao",
+        "identifier": null,
+        "headimgurl": "/non-digested-assets/avatars/default.png"
+      }
     },
     {
       "id": 393,
       "status": "approved",
       "comment": "",
+      "esignature": "data:image/png;base64,something",
       "created_at": "2018-06-29T15:09:46.297+08:00",
       "updated_at": "2018-06-29T15:09:46.297+08:00",
-      "vertex_id": 170
+      "vertex_id": 170,
+      "user": {
+        "id": 127057,
+        "name": "cacao",
+        "identifier": null,
+        "headimgurl": "/non-digested-assets/avatars/default.png"
+      }
     }
   ]
 ```
