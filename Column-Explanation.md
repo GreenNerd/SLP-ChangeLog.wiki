@@ -46,12 +46,21 @@
 | :-------- | :--------|
 | vertex_id | 节点id |
 | status | 状态 |
+| operation_data | 处理的相关数据 |
+| operation_data[comment] | 处理意见 |
+| operation_data[esignature] | 电子签名，base64编码的图片 |
+| operation_data[next_vertex_id] | 下一节点id |
+| operation_data[next_reviewer_ids] | 指定下一节点处理人id |
+| operation_data[duration_thresholds] | 下一节点处理时间限制 |
+| operation_data[carbon_copy_user_ids] | 抄送给其他用户id |
 
 | Moment Column | Meaning |
 | :-------- | :--------|
-| status |  |
+| status | 意义参考journey status |
 | comment | 处理意见 |
+| esignature | 电子签名，base64编码的图片 |
 | vertex_id | 处理节点id |
+| user | 发起人或处理人 |
 
 
 | User Column | Meaning |
