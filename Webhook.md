@@ -42,6 +42,15 @@
     "updated_at":"2018-07-06 09:50:39 +0800",
     "vertex_id":"137",
     "status":"processing",
+    "operation_data":{
+      "comment":"这是一条处理意见，啦啦",
+      "operation":"approve",
+      "esignature":"data:image/png;base64,something",
+      "next_vertex_id":138,
+      "next_reviewer_ids":[],
+      "duration_thresholds":[],
+      "carbon_copy_user_ids":[]
+    }
     "response":{
       "id":"548810",
       "created_at":"2018-07-06 09:49:34 +0800",
