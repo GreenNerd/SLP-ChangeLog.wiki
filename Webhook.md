@@ -7,6 +7,7 @@
 #### All Events
   - [AssignmentEvent](#assignmentevent)
   - [ResponseEvent](#responseevent)
+  - [MemberEvent](#memberevent)
 
 #### Payload
 
@@ -115,6 +116,7 @@
 ***
 
 #### ResponseEvent
+> 提交、修改、删除表单数据
 
 | Key | Type | Description |
 | :-------- | :--------| :--------|
@@ -187,6 +189,48 @@
       "name":"aaaa",
       "identifier":"12345",
       "headimgurl":"/non-digested-assets/avatars/default.png"
+    }
+  }
+}
+```
+
+#### MemberEvent
+> 加入、退出组织
+
+| Key | Type | Description |
+| :-------- | :--------| :--------|
+| `action` | `string` |  |
+| `user_organization` | `object` |  |
+| `user_organization[user]` | `object` | 成员 |
+| `user_organization[organization]` | `object` | 组织 |
+
+**action** 可能值
+  - `created` 创建
+  - `destroyed` 删除
+
+**Webhook payload example**
+```json
+{
+  "action": "created",
+  "user_organization":{
+    "id":"185566",
+    "created_at":"2018-07-16 10:12:10 +0800",
+    "updated_at":"2018-07-16 10:12:10 +0800",
+    "user":{
+      "id":"127058",
+      "created_at":"2018-07-03 21:39:38 +0800",
+      "updated_at":"2018-07-03 21:39:38 +0800",
+      "name":"awe",
+      "identifier":"asdxx",
+      "headimgurl":"/non-digested-assets/avatars/default.png"
+    },
+    "organization":{
+      "id":"11643",
+      "created_at":"2016-04-28 19:36:15 +0800",
+      "updated_at":"2017-12-06 17:52:25 +0800",
+      "name":"自己",
+      "ancestry":null,
+      "children_count":"1"
     }
   }
 }
