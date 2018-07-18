@@ -1,158 +1,195 @@
-- [数据库表解释](#数据库表解释)
-- [字段解释](#字段解释)
-- [流程状态解释](#流程状态解释)
-- [Response cached_values 说明](#response-cached_values-说明)
+### 流程api-v4
+  - [获取流程信息](#获取流程信息)
+  - [获取发起的流程列表](#获取发起的流程列表)
+  - [获取某条流程的所有Moment](#获取某条流程的所有moment)
 
-### 数据库表解释
+#### 获取流程信息
+`GET /api/v4/yaw/flows/:id`
 
-  - Flow: 管理员创建的流程
-    - Field: 发起人所需要填写的字段
-    - Vertex & Edge: 节点和边，可以构建出流程的策略图
+**Parameters**
+`None`
 
-  - Journey: 用户发起的流程
-    - Assignment: 处理者收到的任务
-      - Response: 处理者填写的数据
-    - Moment: 一条流程所有的事件，发起、通过、拒绝、转交...
-
-### 字段解释
-
-| Flow Column | Meaning |
-| :-------- | :--------|
-| title | 流程名称 |
-
-| Field Column | Meaning |
-| :-------- | :--------|
-| title | 字段名称 |
-| description | 字段描述 |
-
-| Vertex Column | Meaning |
-| :-------- | :--------|
-| name | 节点名称 |
-| type | 节点类型 |
-
-| Edge Column | Meaning |
-| :-------- | :--------|
-| from_vertex_id | 入节点id |
-| to_vertex_id | 出节点id |
-
-| Journey Column | Meaning |
-| :-------- | :--------|
-| sn | 流程编号 |
-| status | 状态 |
-| current_vertex_id | 当前节点id |
-| reviewer_vertex_ids | 已完成的节点ids |
-
-| Assignment Column | Meaning |
-| :-------- | :--------|
-| vertex_id | 节点id |
-| status | 状态 |
-| categroy | `proposed`: 为发起人创建的; `processed`: 为每个处理人创建的; `cc`: 为抄送者创建的 |
-| operation_data | 处理的相关数据 |
-| operation_data[comment] | 处理意见 |
-| operation_data[esignature] | 电子签名，base64编码的图片 |
-| operation_data[next_vertex_id] | 下一节点id |
-| operation_data[next_reviewer_ids] | 指定下一节点处理人id |
-| operation_data[duration_thresholds] | 下一节点处理时间限制 |
-| operation_data[carbon_copy_user_ids] | 抄送给其他用户id |
-
-| Moment Column | Meaning |
-| :-------- | :--------|
-| status | 意义参考journey status |
-| comment | 处理意见 |
-| esignature | 电子签名，base64编码的图片 |
-| vertex_id | 处理节点id |
-| user | 发起人或处理人 |
-
-
-| User Column | Meaning |
-| :-------- | :--------|
-| name | 姓名 |
-| identifier | 识别码 |
-| headimgurl | 头像 |
-
-| Response Column | Meaning |
-| :-------- | :--------|
-| cached_values | `json` 数据 |
-
-### 流程状态解释
-
-- 当流程发起时(Journey Create)，会为发起人创建一个`proposed Assignment`
-- 当流程到达处理人节点是，会为每一个处理人创建一个`processed Assignment`
-- `proposed Assignment`和`Journey`的状态是同步变化的，eg: `Journey`为`finished`, `proposed Assignment`也为`finished`
-- `processed Assignment`状态对`Journey`影响
-  - 当所有节点都通过(`approved`)时，流程(Journey)变成`finished`
-  - 处理人拒绝(`refused`)到开始节点，流程(Journey)变成`receding`
-
-| 处理人(processed) Assignment Status | Meaning |
-| :-------- | :--------|
-| processing | 任务正在处理中 |
-| approved | 通过 |
-| refused | 拒绝, 可能拒绝到开始节点；可能拒绝到上一节点 |
-| transferred | 转交 |
-| skipped | 被其他人处理 |
-
-| 发起人(proposed) Assignment Status | Meaning |
-| :-------- | :--------|
-| processing | 流程正在处理中 |
-| cancelled | 发起人撤销流程 |
-| receding | 被处理人回退到开始节点 |
-| finished | 所有节点通过，流程完成 |
-| aborted | 管理员手动终止流程 |
-| suspended | 流程异常，eg: 找不到下一节点；下一节点没有处理人... |
-
-| Journey Status | Meaning |
-| :-------- | :--------|
-| processing | 处理中 |
-| cancelled | 用户撤销 |
-| receding | 回退 |
-| finished | 已完成 |
-| aborted | 管理员终止 |
-| suspended | 异常 |
-
-
-### Response cached_values 说明
-> 展示建议使用`text_value`
-
-一般字段
+**Response**
 ```
-  {
-    `field_id`: {
-      {
-        value: [...],
-        text_value: [...],
-        exported_value: [...]
-      }
-    }
-  }
+Status: 200 OK
 ```
 
-明细(`Field::Detail`)字段
-
-```
-  {
-    `detail_id`: {
-      group_ids: [...],
-      child_ids: [...]
-    }
-  }
-
-```
-
-明细内的字段
-
-```
+```json
 {
-  `child_id`: {
-    grouped_ids: [...],
-    grouped_values: [
-      `group_id`: {
-        group_id: `group_id`,
-        value: [...],
-        text_value: [...],
-        exported_value: [...]
-      }
-    ]
-  }
+  "id":8,
+  "title":"简单流程",
+  "fields":[
+    {
+      "id":38761,
+      "title":"别填",
+      "description":null
+    },
+    {
+      "id":38806,
+      "title":"明细清单",
+      "description":null
+    }
+  ],
+  "vertices":[
+    {
+      "id":78,
+      "name":"开始节点",
+      "type":"YetAnotherWorkflow::Vertex::Initial"
+    },
+    {
+      "id":80,
+      "name":"流程节点3",
+      "type":"YetAnotherWorkflow::Vertex::Normal"
+    },
+    {
+      "id":79,
+      "name":"结束节点",
+      "type":"YetAnotherWorkflow::Vertex::Final"
+    },
+    {
+      "id":90,
+      "name":"流程节点2",
+      "type":"YetAnotherWorkflow::Vertex::Normal"
+    },
+    {
+      "id":91,
+      "name":"流程节点1",
+      "type":"YetAnotherWorkflow::Vertex::Normal"
+    },
+    {
+      "id":113,
+      "name":"开始节点",
+      "type":"YetAnotherWorkflow::Vertex::Initial"
+    },
+    {
+      "id":114,
+      "name":"结束节点",
+      "type":"YetAnotherWorkflow::Vertex::Final"
+    }
+  ],
+  "edges":[
+    {
+      "id":101,
+      "from_vertex_id":78,
+      "to_vertex_id":91
+    },
+    {
+      "id":92,
+      "from_vertex_id":80,
+      "to_vertex_id":79
+    },
+    {
+      "id":103,
+      "from_vertex_id":90,
+      "to_vertex_id":80
+    },
+    {
+      "id":102,
+      "from_vertex_id":91,
+      "to_vertex_id":90
+    }
+  ]
 }
+```
 
+#### 获取发起的流程列表
+`GET /api/v4/yaw/flows/:id/journeys`
+
+**Parameters**
+`None`
+
+**Response**
+```
+Status: 200 OK
+X-SLP-Current-Page: 1
+X-SLP-Total-Pages: 29
+X-SLP-Total-Count: 2
+```
+
+```json
+  [
+    {
+      "id":110,
+      "sn":"820180503184630000029",
+      "status":"processing",
+      "current_duration_threshold":null,
+      "created_at":"2018-06-06T15:39:10.532+08:00",
+      "updated_at":"2018-06-06T15:39:10.532+08:00",
+      "current_vertex_id":91,
+      "reviewer_vertex_ids":[
+        78
+      ],
+      "response":{
+        "id":548288,
+        "cached_values":{
+          "38761":{
+            "value":[
+              "123123123"
+            ],
+            "text_value":[
+              "123123123"
+            ],
+            "exported_value":[
+              "123123123"
+            ]
+          }
+        }
+      },
+      "user":{
+        "id":17013,
+        "name":"aaaa",
+        "identifier":"12345",
+        "headimgurl":"/non-digested-assets/avatars/default.png"
+      }
+    },
+    ...
+  ]
+
+```
+
+#### 获取某条流程的所有Moment
+
+`GET /api/v4/yaw/journeys/:id/moments`
+
+**Parameters**
+`None`
+
+**Response**
+```
+Status: 200 OK
+```
+
+```json
+  [
+    {
+      "id": 392,
+      "status": "proposed",
+      "comment": null,
+      "esignature": "data:image/png;base64,something",
+      "created_at": "2018-06-29T15:09:31.835+08:00",
+      "updated_at": "2018-06-29T15:09:31.835+08:00",
+      "vertex_id": 168,
+      "user": {
+        "id": 127057,
+        "name": "cacao",
+        "identifier": null,
+        "headimgurl": "/non-digested-assets/avatars/default.png"
+      }
+    },
+    {
+      "id": 393,
+      "status": "approved",
+      "comment": "",
+      "esignature": "data:image/png;base64,something",
+      "created_at": "2018-06-29T15:09:46.297+08:00",
+      "updated_at": "2018-06-29T15:09:46.297+08:00",
+      "vertex_id": 170,
+      "user": {
+        "id": 127057,
+        "name": "cacao",
+        "identifier": null,
+        "headimgurl": "/non-digested-assets/avatars/default.png"
+      }
+    }
+  ]
 ```
