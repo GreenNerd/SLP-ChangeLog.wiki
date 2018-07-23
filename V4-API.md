@@ -36,3 +36,4 @@
 - [流程（YAW）](https://github.com/GreenNerd/SLP-ChangeLog/wiki/%E6%B5%81%E7%A8%8Bapi-v4)
 - [表单（Form）](https://github.com/GreenNerd/SLP-ChangeLog/wiki/%E8%A1%A8%E5%8D%95api-v4)
 - [用户（User）](https://github.com/GreenNerd/SLP-ChangeLog/wiki/%E7%94%A8%E6%88%B7api-v4)
+- [附件（Attachment）](https://github.com/GreenNerd/SLP-ChangeLog/wiki/%E9%99%84%E4%BB%B6api-v4)
