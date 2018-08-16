@@ -3,6 +3,8 @@
 
 #### 微信推送
 
+> 微信推送会先尝试客服消息，当客服消息失败时，再尝试模板消息
+
 `post /api/v4/pushes/wechat`
 
 **Parameters**
