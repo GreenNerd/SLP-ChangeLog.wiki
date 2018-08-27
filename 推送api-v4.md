@@ -3,8 +3,6 @@
 
 #### 微信推送
 
-> 微信推送会先尝试客服消息，当客服消息失败时，再尝试模板消息
-
 `post /api/v4/pushes/wechat`
 
 **Parameters**
@@ -12,8 +10,10 @@
 | Name | Type | Description |
 | :-------- | :--------| :--------|
 | openids | Array | **Required** 接收用户的openid的集合 |
-| news_entity | Object | **Required** [微信客服消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1421140547) |
-| template_entity | Object | **Required** [微信模板消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1433751277) |
+| news_entity | Object | [微信客服消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1421140547) |
+| template_entity | Object | [微信模板消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1433751277) |
+
+**`news_entity`、`template_entity`两者必须有一个。如果都存在，微信推送会先尝试客服消息，当客服消息失败时，再尝试模板消息**
 
 **news_entity 结构**
 
@@ -31,7 +31,7 @@
 
 **template_entity 结构**
 
-> 以下只是示例，实际结构会根据模板而改变，具体意思参考[微信模板消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1433751277)
+> 结构固定，但`data`的实际结构会根据模板而改变，具体意思参考[微信模板消息](https://mp.weixin.qq.com/wiki?t=resource/res_main&id=mp1433751277)
 
 ```
 {
