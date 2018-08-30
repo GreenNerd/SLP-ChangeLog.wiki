@@ -28,6 +28,7 @@
     ```
       {"namespace_id":1,"exp":1535553256}
     ```
+***
 
 #### 分页
   - 参数
@@ -38,7 +39,7 @@
     - X-SLP-Total-Pages: 总页数
     - X-SLP-Total-Count: 总个数
   - 例：`GET /api/v4/yaw/flows/:id/journeys?per_page=30&page=3`
-
+***
 #### 错误码
 | Error Code | Meaning |
 | :-------- | :--------|
@@ -47,6 +48,7 @@
 | 422 | Unprocessable - 更新资源时，验证失败 |
 | 500 | Internal Server Error - 服务器有问题，请联系我们 |
 
+***
 #### Api列表
 
 - [流程（YAW）](https://github.com/GreenNerd/SLP-ChangeLog/wiki/%E6%B5%81%E7%A8%8Bapi-v4)
