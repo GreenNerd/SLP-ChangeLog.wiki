@@ -3,7 +3,7 @@
 
 #### jsapi_ticket
 
-`GET /api/v4/wechat_clients/jsapi_tickets`
+`GET /api/v4/wechat_clients/jsapi_ticket`
 
 **Parameters**
 `None`
