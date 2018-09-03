@@ -7,4 +7,4 @@
   - 正式：https://skylarkly.com
 
 **注**：
-  - 所有的开发对接工作在Beta（https://beta.skylarkly.com）上完成，部署时会给线上环境的配置
+  - 所有的开发对接工作在Beta https://beta.skylarkly.com 上完成，部署时会给线上环境的配置
