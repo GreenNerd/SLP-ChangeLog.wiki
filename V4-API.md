@@ -5,8 +5,8 @@
   - [Api 列表](#api列表)
 
 #### 授权
-  - 1、创建一个ApiApplication，获得`appid`和`appsecret`
-  - 2、获得Namespace的`id`
+  - 1、创建一个ApiApplication，获得`appid`和`appsecret`（由我们提供）
+  - 2、获得Namespace的`id`（由我们提供）
   - 3、构建`Authorization` header
 
     header值的形式：`appid`:`encoded_data`
