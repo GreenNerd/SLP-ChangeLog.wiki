@@ -13,7 +13,7 @@
 
     `appid`：为第一步获取到的appid
 
-    `encoded_data`：以`appsecret`为key，用JWT的`HS256`进行加密，加密payload为`{"namespace_id":id}`
+    `encoded_data`：以`appsecret`为key，用JWT的`HS256`进行加密，加密payload为`{"namespace_id":id}`（id为Integer）
 
     示例：
     ```
@@ -21,8 +21,16 @@
       appsecret: 7bb73122837c4befb9c6593287f73a5e915415fe29f5aeb182717b66e873e96b
       namespace_id: 1
     ```
+    JWT的
+      - `HEADER`为：`{"typ":"JWT","alg":"HS256"}`
+      - `PAYLOAD`为：`{"namespace_id":1}`
+
+    计算出`encoded_data`为：`eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYW1lc3BhY2VfaWQiOjF9.z-RcFpDiYBXAO8i88M_x1JpJRr6CDMo8sb1rU6dw-0E`
+    
     最终构建出`Authorization` header的值为：
     `56dc47367f8c775cf2318aa29345af558ad8aa2835bc3cc1d4416abfa94bd721:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYW1lc3BhY2VfaWQiOjF9.z-RcFpDiYBXAO8i88M_x1JpJRr6CDMo8sb1rU6dw-0E`
+
+    可以用[jwt.io](https://jwt.io)进行测试
 
     **实际使用中，处于安全的考虑，最好在payload中加入过期时间**，如：
     ```
