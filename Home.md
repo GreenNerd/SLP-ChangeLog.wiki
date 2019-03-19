@@ -2,6 +2,8 @@
 - [Webhook](https://github.com/GreenNerd/SLP-ChangeLog/wiki/Webhook)
 - [Column Explanation](https://github.com/GreenNerd/SLP-ChangeLog/wiki/Column-Explanation)
 
+https://greennerd.github.io/skylark-api-v4-doc/
+
 域名：
   - 测试：https://beta.skylarkly.com
   - 正式：https://skylarkly.com
